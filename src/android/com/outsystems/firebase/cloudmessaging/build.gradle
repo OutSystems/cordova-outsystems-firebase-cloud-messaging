@@ -21,7 +21,7 @@ repositories {
 dependencies {
     // TEMPORARY (RMET-4209): local build of OSFirebaseMessagingLib without the removed Firebase -ktx APIs.
     // Replace with the released osfirebasemessaging-android once it is published.
-    implementation files("${buildscript.sourceFile.parentFile}/OSFirebaseMessagingLib-local.aar")
+    implementation files("${projectDir}/libs/OSFirebaseMessagingLib-local.aar")
     implementation("com.github.outsystems:oslocalnotifications-android:1.1.1@aar")
 
     implementation("com.google.code.gson:gson:2.8.9")
