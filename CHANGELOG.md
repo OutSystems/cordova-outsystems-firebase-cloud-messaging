@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The changes documented here do not include those from the original repository.
 
+## [2.6.5]
+
+### Fixes
+
+- fix(android): update OSFirebaseMessagingLib to 1.3.3, which no longer uses the removed Firebase `-ktx` APIs (#144) (https://outsystemsrd.atlassian.net/browse/RMET-4209)
+
 ## [2.6.4]
 
 ### Fixes
