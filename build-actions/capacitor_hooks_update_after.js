@@ -135,6 +135,17 @@ function copySounds(nativeResourceDirectory, zipDirectory, platform) {
         console.log(`\t[SUCCESS] Copied ${file} to ${platform} resources.`);
     });
 
+    if (platform == 'android') {
+        // Sounds are looked up by name at runtime (getIdentifier(name, "raw")) using the name from the push payload,
+        // so the resource shrinker can't tell they are used. Keep exactly the sounds we copied.
+        const keepList = wavFiles.map(f => `@raw/${path.parse(f).name}`).join(',');
+        const keepContent = `<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="${keepList}" />
+`;
+        fs.writeFileSync(path.join(nativeResourceDirectory, 'outsystems_firebase_cloud_messaging_sounds_keep.xml'), keepContent);
+        console.log(`\t[SUCCESS] Wrote resource keep file for ${keepList}`);
+    }
+
     fs.rmSync(tmpDir, { recursive: true, force: true });
     console.log('\t[FINISH] Temporary files cleaned up.');
 }
