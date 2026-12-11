@@ -6,11 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The changes documented here do not include those from the original repository.
 
-## [2.6.6]
+## [2.6.7]
 
 ### Chores
 
 - chore(koda): initialize Koda (#133)
+
+## [2.6.6]
+
+### Fixes
+
+- fix(android): custom notifications with code/resource shrinking (#145)
 
 ## [2.6.5]
 
