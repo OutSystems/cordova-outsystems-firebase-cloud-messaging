@@ -2,10 +2,12 @@
 
 let path = require("path");
 let utils = require("./utilities");
+let fs = require("fs");
 let AdmZip = require("adm-zip");
 
 let constants = {
-  soundZipFile: "sounds.zip"
+  soundZipFile: "sounds.zip",
+  keepFile: "outsystems_firebase_cloud_messaging_sounds_keep.xml"
 };
 
 function copyWavFiles(platformConfig, source, dest) {
@@ -16,7 +18,25 @@ function copyWavFiles(platformConfig, source, dest) {
   });
 
   console.log(`FCM_LOG: Found ${filteredFiles.length} sound files!`);
+  if (utils.isAndroid(platformConfig.platform)) {
+    writeAndroidKeepFile(filteredFiles, dest);
+  }
   return copyFiles(filteredFiles, source, dest)
+}
+
+// Sounds are looked up by name at runtime (getIdentifier(name, "raw")) using the name from the push payload,
+// so the resource shrinker can't tell they are used. Generate a keep file listing exactly the sounds we copied.
+function writeAndroidKeepFile(soundFiles, dest) {
+  if (soundFiles.length === 0) {
+    return;
+  }
+  let keepList = soundFiles.map(file => `@raw/${path.parse(file).name}`).join(",");
+  let content = `<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="${keepList}" />
+`;
+  utils.createOrCheckIfFolderExists(dest);
+  fs.writeFileSync(path.join(dest, constants.keepFile), content);
+  console.log(`FCM_LOG: Wrote ${constants.keepFile} keeping ${keepList}`);
 }
 
 function copyFiles(files, source, dest){
